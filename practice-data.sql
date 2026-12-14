@@ -1,0 +1,12 @@
+CREATE TABLE departments(id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE employees(id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER, salary INTEGER, manager_id INTEGER, hired TEXT);
+CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, city TEXT);
+CREATE TABLE products(id INTEGER PRIMARY KEY, name TEXT, category TEXT, price INTEGER);
+CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, product_id INTEGER, qty INTEGER, ordered TEXT);
+CREATE TABLE logins(user_id INTEGER, day TEXT);
+INSERT INTO departments VALUES (1,'Engineering'),(2,'Sales'),(3,'Support'),(4,'Finance');
+INSERT INTO employees VALUES (1,'Asha',1,90000,NULL,'2020-01-10'),(2,'Ravi',1,70000,1,'2022-02-12'),(3,'Neha',1,70000,1,'2023-03-15'),(4,'Ira',2,60000,NULL,'2021-01-05'),(5,'Dev',2,65000,4,'2024-04-10'),(6,'Mira',3,45000,NULL,'2024-02-20'),(7,'Omar',NULL,40000,6,'2025-01-01'),(8,'Kabir',3,45000,6,'2025-02-01');
+INSERT INTO customers VALUES (1,'Anu','Delhi'),(2,'Ben','Pune'),(3,'Chen','Delhi'),(4,'Dia','Noida'),(5,'Eli','Pune');
+INSERT INTO products VALUES (1,'Keyboard','Tech',1200),(2,'Mouse','Tech',500),(3,'Notebook','Office',100),(4,'Pen','Office',20),(5,'Stand','Tech',800),(6,'Bottle','Home',300);
+INSERT INTO orders VALUES (1,1,1,2,'2025-01-01'),(2,1,2,1,'2025-01-02'),(3,2,3,5,'2025-01-02'),(4,2,4,10,'2025-02-01'),(5,1,3,3,'2025-02-01'),(6,3,1,1,'2025-02-02'),(7,3,2,2,'2025-03-01'),(8,4,4,4,'2025-03-02'),(9,1,2,2,'2025-03-03'),(10,2,3,1,'2025-03-03'),(11,3,3,2,'2025-03-03');
+INSERT INTO logins VALUES (1,'2025-01-01'),(1,'2025-01-02'),(1,'2025-01-03'),(1,'2025-01-05'),(2,'2025-01-01'),(2,'2025-01-03'),(2,'2025-01-04');

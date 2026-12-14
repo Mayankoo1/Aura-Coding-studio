@@ -1,0 +1,1 @@
+Aura Motion V7.3 static edition. Frontend runs in browser. SQL and Java editor, schema and reference materials work offline; execution and grading need the separate local runner. No credentials or execution backend included.
