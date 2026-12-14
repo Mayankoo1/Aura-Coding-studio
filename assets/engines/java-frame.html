@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cjrtnc.leaningtech.com; connect-src https://cjrtnc.leaningtech.com; worker-src blob: https://cjrtnc.leaningtech.com; style-src 'unsafe-inline'; img-src data: blob: https://cjrtnc.leaningtech.com; font-src data: https://cjrtnc.leaningtech.com; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><title>Isolated experimental Java engine</title></head><body><script>
+'use strict';
+// No application storage, credentials, parent DOM, or same-origin permissions.
+let used=false;
+addEventListener('message',async e=>{
+ if(e.source!==parent||used||e.data?.type!=='aura-java-start'||typeof e.data.nonce!=='string')return;
+ used=true;const {nonce,jar,packed,stdin,harness}=e.data;const send=d=>parent.postMessage({type:'aura-java-response',nonce,...d},'*');
+ try{
+  if(!(jar instanceof ArrayBuffer)||jar.byteLength>100000||typeof packed!=='string'||packed.length>350000)throw Error('Invalid runner request');
+  send({phase:'Loading CheerpJ Java 21 (experimental)…'});
+  await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cjrtnc.leaningtech.com/5.0/loader.js';s.onload=resolve;s.onerror=()=>reject(Error('CheerpJ CDN unavailable'));document.head.append(s);});
+  await cheerpjInit({version:21,clipboardMode:'java'});
+  cheerpOSAddStringFile('/str/aura-bridge.jar',new Uint8Array(jar));
+  const lib=await cheerpjRunLibrary('/str/aura-bridge.jar');const Bridge=await lib.aura.browser.AuraBridge;
+  const sample='public class Main { public static void main(String[] args){System.out.print(21);} }';const probe=JSON.parse(String(await Bridge.execute('9:Main.java'+sample.length+':'+sample,'','')));
+  if(probe.status!=='Executed'||probe.output!=='21')throw Error('Browser Java compiler self-check failed; use local Docker.');
+  send({phase:'Compiling and executing Java…'});
+  const raw=String(await Bridge.execute(packed,stdin,harness));if(raw.length>650000)throw Error('Java response too large');send({result:JSON.parse(raw)});
+ }catch(err){send({error:'Experimental browser Java unavailable: '+String(err?.message||err).slice(0,1000)});}
+});
+</script></body></html>

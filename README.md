@@ -1,1 +1,1 @@
-Aura Motion V7.3 static edition. Frontend runs in browser. SQL and Java editor, schema and reference materials work offline; execution and grading need the separate local runner. No credentials or execution backend included.
+Aura Coding Studio V7.4 browser-first beta. Frontend runs in browser. SQL uses pinned SQLite WASM via CDN (or locally vendored assets); experimental Java uses CheerpJ 5.0 CDN. Live runtime validation is required: workspace/engine-test.html. No credentials or local execution backend included. Built with CheerpJ (https://cheerpj.com/).
