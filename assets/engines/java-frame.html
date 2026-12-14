@@ -1,4 +1,4 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cjrtnc.leaningtech.com; connect-src https://cjrtnc.leaningtech.com; worker-src blob: https://cjrtnc.leaningtech.com; style-src 'unsafe-inline' https://cjrtnc.leaningtech.com; img-src data: blob: https://cjrtnc.leaningtech.com; font-src data: https://cjrtnc.leaningtech.com; frame-src https://cjrtnc.leaningtech.com; object-src 'none'; form-action 'none'; base-uri 'none'"><title>Isolated experimental Java engine</title></head><body><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cjrtnc.leaningtech.com; connect-src https://cjrtnc.leaningtech.com; worker-src blob: https://cjrtnc.leaningtech.com; style-src 'unsafe-inline' https://cjrtnc.leaningtech.com; img-src data: blob: https://cjrtnc.leaningtech.com; font-src data: https://cjrtnc.leaningtech.com; frame-src https://cjrtnc.leaningtech.com; object-src 'none'; form-action 'none'; base-uri 'none'"><title>Isolated experimental Java engine</title></head><body><script>
 'use strict';
 // No application storage, credentials, parent DOM, or same-origin permissions.
 let used=false;
@@ -12,19 +12,21 @@ addEventListener('message',async e=>{
   addEventListener('securitypolicyviolation',event=>diagnostic('Runner CSP: '+event.effectiveDirective+' blocked '+event.blockedURI));
   addEventListener('error',event=>diagnostic('Runner error: '+(event.message||event.target?.tagName||'resource failed')));
   addEventListener('unhandledrejection',event=>diagnostic('Runner rejection: '+(event.reason?.message||String(event.reason))));
-  note('Java 1/5: downloading CheerpJ loaderâ€¦');
+  note('Java 1/5: downloading CheerpJ loader\u2026');
   await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cjrtnc.leaningtech.com/5.0/loader.js';s.onload=resolve;s.onerror=()=>reject(Error('CheerpJ CDN unavailable'));document.head.append(s);});
-  note('Java 2/5: initializing Java 21 JVMâ€¦');
+  note('Java 2/5: initializing Java 21 JVM\u2026');
   await cheerpjInit({version:21,clipboardMode:'java'});
-  note('Java 3/5: loading compiler bridge JARâ€¦');
+  note('Java 3a/5: registering bridge JAR ('+jar.byteLength+' bytes)');
   cheerpOSAddStringFile('/str/aura-bridge.jar',new Uint8Array(jar));
-  const lib=await cheerpjRunLibrary('/str/aura-bridge.jar');const Bridge=await lib.aura.browser.AuraBridge;
-  note('Java 4/5: compiling built-in self-checkâ€¦');
+  note('Java 3b/5: awaiting cheerpjRunLibrary');
+  const lib=await cheerpjRunLibrary('/str/aura-bridge.jar');
+  note('Java 3c/5: resolving aura.browser.AuraBridge');
+  const Bridge=await lib.aura.browser.AuraBridge;
+  note('Java 4/5: compiling built-in self-check\u2026');
   const sample='public class Main { public static void main(String[] args){System.out.print(21);} }';const probe=JSON.parse(String(await Bridge.execute('9:Main.java'+sample.length+':'+sample,'','')));
   if(probe.status!=='Executed'||probe.output!=='21')throw Error('Browser Java compiler self-check failed; use local Docker.');
-  note('Compiling and executing Javaâ€¦');
+  note('Compiling and executing Java\u2026');
   const raw=String(await Bridge.execute(packed,stdin,harness));if(raw.length>650000)throw Error('Java response too large');send({result:JSON.parse(raw)});
  }catch(err){send({error:'Experimental browser Java unavailable: '+String(err?.message||err).slice(0,1000)});}
 });
 </script></body></html>
-
